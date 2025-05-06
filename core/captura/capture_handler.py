@@ -1,15 +1,17 @@
 import mss
 import os
 import mss.tools as msst
+from config.settings import Settings
 from core.utils import Utilidades
 from pathlib import Path
 
 class CaptureHandler:
     """Captura y guarda áreas de la pantalla."""
     
-    def __init__(self, output_dir: str):
+    def __init__(self):
         """Inicializa con la carpeta de salida."""
-        self.output_dir = output_dir
+        self.settings = Settings()
+        self.output_dir = self.settings.output_dir
 
     def guardar_captura(self, left: int, top: int, width: int, height: int):
         """Captura y guarda el área de la pantalla como PNG."""
