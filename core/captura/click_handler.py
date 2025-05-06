@@ -2,24 +2,35 @@
 
 from typing import Optional, Tuple
 from pynput.mouse import Button
-from .area_selector import AreaSelector
+from .area_handler import AreaHandler
 from .capture_handler import CaptureHandler
 
 
 class ClickHandler:
     """Maneja la lógica de selección y captura de pantalla a través de clics."""
 
-    def __init__(self, capture_handler: CaptureHandler):
+    def __init__(self):
         """Inicializa con herramientas para seleccionar y capturar un área.
 
         Args:
-            area_selector: Instancia para validar y calcular áreas.
+            area_handler: Instancia para validar y calcular áreas.
             capture_handler: Instancia para capturar el área seleccionada.
         """
-        self.area_selector = AreaSelector()
-        self.capture_handler = capture_handler
+        self.area_handler = AreaHandler()
+        self.capture_handler = CaptureHandler()
         self.inicio_click: Optional[Tuple[int, int]] = None
         self.fin_click: Optional[Tuple[int, int]] = None
+
+    def _obtener_area_valida(self) -> Optional[Tuple[int, int, int, int]] | None:
+        """Devuelve las coordenadas y dimensiones del área seleccionada."""
+        if self.inicio_click is None or self.fin_click is None:
+            print("⚠️ Puntos de inicio o fin de click inválidos.")
+            return
+
+        if not self.area_handler.validar_area(*self.inicio_click, *self.fin_click):
+            return
+
+        return self.area_handler.calcular_area(*self.inicio_click, *self.fin_click)
 
     def on_click(self, x: int, y: int, button: Button, pressed: bool):
         """Maneja eventos de clic para registrar selección y capturar área."""
@@ -31,16 +42,10 @@ class ClickHandler:
         else:
             self._marcar_fin_click(x, y)
 
-            if self.inicio_click is None or self.fin_click is None:
-                print("⚠️ Puntos de inicio o fin de click inválidos.")
+            if (area := self._obtener_area_valida()) is None:
                 return
 
-            if self.area_selector.validar_area(*self.inicio_click, *self.fin_click):
-                self.capture_handler.guardar_captura(
-                    *self.area_selector.calcular_area(
-                        *self.inicio_click, *self.fin_click
-                    )
-                )
+            self.capture_handler.guardar_captura(*area)
 
     def _marcar_inicio_click(self, x: int, y: int):
         """Registra coordenadas al presionar un clic."""
