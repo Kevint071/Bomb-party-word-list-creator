@@ -1,8 +1,15 @@
 from datetime import datetime
 from tkinter import Tk, filedialog
+import os
 
+from config.settings import Settings
 
 class Utilidades:
+
+    def __init__(self):
+        self.settings = Settings()
+        self.output_dir = self.settings.output_dir
+
     @staticmethod
     def generar_nombre_captura() -> str:
         ahora = datetime.now()
@@ -11,8 +18,7 @@ class Utilidades:
         nombre = f"captura_{ahora.year}{ahora.month:02d}{ahora.day:02d}{ahora.hour:02d}{ahora.minute:02d}{ahora.second:02d}{decima_segundo}.png"
         return nombre
 
-    @staticmethod
-    def seleccionar_carpeta(default_dir: str) -> str:
+    def seleccionar_carpeta(self):
         """Muestra un diálogo para seleccionar la carpeta de guardado.
 
         Params:
@@ -23,16 +29,19 @@ class Utilidades:
         """
         root = Tk()
         root.withdraw()  # Oculta la ventana principal de Tkinter
+
         print("📂 Selecciona la carpeta donde guardar las capturas...")
-        carpeta = filedialog.askdirectory(
-            initialdir=default_dir,
-            title="Seleccionar carpeta para capturas"
-        )
+
+        carpeta = filedialog.askdirectory(initialdir=self.output_dir, title="Seleccionar carpeta para capturas")
         root.destroy()
 
-        if carpeta:
-            print(f"✅ Carpeta seleccionada: {carpeta}\n")
-            return carpeta
-        else:
-            print(f"🛑 No se seleccionó ninguna carpeta. Usando ruta {default_dir}\n")
-            return default_dir
+        if not carpeta:
+            print(f"🛑 No se seleccionó ninguna carpeta. Usando ruta {self.output_dir}\n")
+            return
+        
+        if not os.path.isdir(carpeta):
+            print("❌ La ruta seleccionada no es una carpeta válida.")
+            return
+        
+        self.settings.output_dir = carpeta
+        print(f"✅ Carpeta seleccionada: {carpeta}\n")
