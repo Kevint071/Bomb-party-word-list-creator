@@ -1,4 +1,4 @@
-class AreaSelector:
+class AreaHandler:
     """Valida y calcula dimensiones del área seleccionada."""
 
     MIN_AREA: int = 10
@@ -12,9 +12,9 @@ class AreaSelector:
         if x1 == x2 and y1 == y2:
             print("🎈 Click detectado.\n")
             return False
-        elif width < AreaSelector.MIN_AREA or height < AreaSelector.MIN_AREA:
+        elif width < AreaHandler.MIN_AREA or height < AreaHandler.MIN_AREA:
             print(
-                f"🎈 El área seleccionada es demasiado pequeña. Mínimo {AreaSelector.MIN_AREA}x{AreaSelector.MIN_AREA} píxeles.\n")
+                f"🎈 El área seleccionada es demasiado pequeña. Mínimo {AreaHandler.MIN_AREA}x{AreaHandler.MIN_AREA} píxeles.\n")
             return False
         return True
 
