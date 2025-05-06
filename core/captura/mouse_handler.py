@@ -1,16 +1,18 @@
-from pynput.mouse import Listener, Button
-from typing import Callable
+from pynput.mouse import Listener
+
+from core.captura.click_handler import ClickHandler
 
 class MouseHandler:
     """Maneja eventos del ratón para capturar coordenadas de selección."""
     
-    def __init__(self, on_click_callback: Callable[[int, int, Button, bool], None]):
+    def __init__(self):
         """Inicializa con una función callback para manejar clics.
         
         Args:
             on_click_callback: Función que maneja los eventos de clic.
         """
-        self.listener = Listener(on_click=on_click_callback)
+        self.click_handler = ClickHandler()
+        self.listener = Listener(on_click=self.click_handler.on_click)
 
     def start(self):
         """Inicia el listener del ratón."""

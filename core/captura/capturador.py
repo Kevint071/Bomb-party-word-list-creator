@@ -1,6 +1,4 @@
 from config.settings import Settings
-from .click_handler import ClickHandler
-from .capture_handler import CaptureHandler
 from .mouse_handler import MouseHandler
 from .keyboard_monitor import KeyboardMonitor
 
@@ -11,10 +9,7 @@ class CapturadorDePantalla:
     def __init__(self):
         self.settings = Settings()
         self.keyboard_monitor = KeyboardMonitor()
-
-        self.capture_handler = CaptureHandler()
-        self.click_handler = ClickHandler(self.capture_handler)
-        self.mouse_handler = MouseHandler(self.click_handler.on_click)
+        self.mouse_handler = MouseHandler()
 
     def iniciar_captura(self):
         """Inicia la captura detectando clics y cancelación con Ctrl+C."""
