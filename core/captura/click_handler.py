@@ -21,7 +21,7 @@ class ClickHandler:
         self.inicio_click: Optional[Tuple[int, int]] = None
         self.fin_click: Optional[Tuple[int, int]] = None
 
-    def _obtener_area_valida(self) -> Optional[Tuple[int, int, int, int]] | None:
+    def _obtener_area_valida(self) -> Optional[Tuple[int, int, int, int]]:
         """Devuelve las coordenadas y dimensiones del área seleccionada."""
         if self.inicio_click is None or self.fin_click is None:
             print("⚠️ Puntos de inicio o fin de click inválidos.")
