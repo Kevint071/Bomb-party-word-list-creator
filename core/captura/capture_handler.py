@@ -2,23 +2,23 @@ import mss
 import os
 import mss.tools as msst
 from config.settings import Settings
-from core.ocr.ocr_handler import OcrHandler
 from core.utils import Utilidades
 from pathlib import Path
-from typing import Tuple, Optional
+from typing import Optional
+from queue import Queue
 
 
 class CaptureHandler:
-    """Captura y guarda áreas de la pantalla, procesa OCR para extraer texto."""
+    """Captura y guarda áreas de la pantalla."""
 
-    def __init__(self):
-        """Inicializa con la carpeta de salida y el manejador de OCR."""
+    def __init__(self, capture_queue: Queue):
+        """Inicializa con la carpeta de salida y una cola para los paths."""
         self.settings = Settings()
         self.output_dir = self.settings.output_dir
-        self.ocr_handler = OcrHandler()
+        self.capture_queue = capture_queue  # Cola para enviar image_path
 
-    def guardar_captura(self, left: int, top: int, width: int, height: int) -> Tuple[Optional[Path], Optional[str]]:
-        """Captura y guarda el área de la pantalla como PNG, extrae texto con OCR.
+    def guardar_captura(self, left: int, top: int, width: int, height: int) -> Optional[Path]:
+        """Captura y guarda el área de la pantalla como PNG.
 
         Args:
             left: Coordenada x del área.
@@ -27,13 +27,13 @@ class CaptureHandler:
             height: Alto del área.
 
         Returns:
-            Una tupla con la ruta de la imagen guardada y el texto extraído (o None si hay error).
+            La ruta de la imagen guardada o None si hay error.
         """
         try:
             os.makedirs(self.output_dir, exist_ok=True)
         except Exception as e:
             print(f"❌ Error creando la carpeta: {e}")
-            return None, None
+            return None
 
         nombre = Utilidades.generar_nombre_captura()
         ruta_completa = Path(self.output_dir) / nombre
@@ -42,11 +42,12 @@ class CaptureHandler:
             monitor = {"top": top, "left": left,
                        "width": width, "height": height}
             img = sct.grab(monitor)
-            msst.to_png(img.rgb, img.size, output=ruta_completa)
+            msst.to_png(img.rgb, img.size, output=str(ruta_completa))
 
         print(
             f"📸 Captura guardada como {nombre} ({width}x{height} en {left},{top})")
 
-        # Procesar OCR
-        texto = self.ocr_handler.extraer_texto(ruta_completa)
-        return ruta_completa, texto
+        # Enviar el image_path a la cola
+        self.capture_queue.put(ruta_completa)
+
+        return ruta_completa
