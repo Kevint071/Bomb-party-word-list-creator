@@ -27,4 +27,6 @@ dependencies = [
     "pytweening>=1.2.0",
     "screeninfo>=0.8.1",
     "six>=1.17.0",
+    "types-keyboard>=0.13.2.20240310",
+    "types-pynput>=1.8.1.20250318",
 ]
