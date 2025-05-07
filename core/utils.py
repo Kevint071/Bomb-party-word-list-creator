@@ -45,3 +45,20 @@ class Utilidades:
         
         self.settings.output_dir = carpeta
         print(f"✅ Carpeta seleccionada: {carpeta}\n")
+    
+    def contiene_texto(self, texto: str) -> bool:
+        """Valida si el texto extraído es significativo.
+
+        Args:
+            texto: Texto extraído de la imagen.
+            imagen_path: Ruta de la imagen procesada.
+
+        Returns:
+            True si el texto es válido, False de lo contrario.
+        """
+        if not texto:
+            print(f"⚠️ No se detectó texto.")
+            return False
+
+        print(f"📜 Texto encontrado: '{texto}'")
+        return True
