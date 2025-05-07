@@ -8,7 +8,7 @@ from core.utils import Utilidades
 
 class OcrHandler:
     """Procesa imágenes mediante OCR para extraer texto."""
-    
+
     def __init__(self):
         """Inicializa con la configuración de la carpeta de salida."""
         self.settings = Settings()
@@ -36,15 +36,15 @@ class OcrHandler:
 
             # Configuración para OCR optimizado (modo para texto simple)
             config = "--psm 3"  # Asume un bloque de texto uniforme
-            texto = pytesseract.image_to_string(imagen, config=config, lang="spa").strip()
+            texto = pytesseract.image_to_string(
+                imagen, config=config, lang="spa").strip()
 
             # Validar si se extrajo texto
             if self.utilidades.contiene_texto(texto):
-                print(f"✅ Texto extraído de {imagen_path}\n")
-            return texto
+                return texto
+
+            return ""
 
         except Exception as e:
             print(f"❌ Error al procesar OCR en {imagen_path}: {e}")
             return ""
-    
-   
