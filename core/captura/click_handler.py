@@ -3,13 +3,12 @@
 from typing import Optional, Tuple
 from pynput.mouse import Button
 from .area_handler import AreaHandler
-from .capture_handler import CaptureHandler
 
 
 class ClickHandler:
     """Maneja la lógica de selección y captura de pantalla a través de clics."""
 
-    def __init__(self):
+    def __init__(self, capture_handler):
         """Inicializa con herramientas para seleccionar y capturar un área.
 
         Args:
@@ -17,7 +16,7 @@ class ClickHandler:
             capture_handler: Instancia para capturar el área seleccionada.
         """
         self.area_handler = AreaHandler()
-        self.capture_handler = CaptureHandler()
+        self.capture_handler = capture_handler
         self.inicio_click: Optional[Tuple[int, int]] = None
         self.fin_click: Optional[Tuple[int, int]] = None
 
