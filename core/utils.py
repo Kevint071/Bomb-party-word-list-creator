@@ -51,14 +51,10 @@ class Utilidades:
 
         Args:
             texto: Texto extraído de la imagen.
-            imagen_path: Ruta de la imagen procesada.
 
         Returns:
             True si el texto es válido, False de lo contrario.
         """
-        if not texto:
-            print(f"⚠️ No se detectó texto.")
-            return False
-
-        print(f"📜 Texto encontrado: '{texto}'")
-        return True
+        print(f"🔍 Validando contenido...")
+        validacion_texto = texto.strip() != "" and not texto.isspace()
+        return validacion_texto
