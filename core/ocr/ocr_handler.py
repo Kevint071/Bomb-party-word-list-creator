@@ -13,7 +13,6 @@ class OcrHandler:
         """Inicializa con la configuración de la carpeta de salida."""
         self.settings = Settings()
         self.utilidades = Utilidades()
-        self.output_dir = self.settings.output_dir
         pytesseract.pytesseract.tesseract_cmd = r'C:\Users\kevin.torrecilla\AppData\Local\Programs\Tesseract-OCR\tesseract.exe'
 
     def extraer_texto(self, imagen_path: Path) -> str:
