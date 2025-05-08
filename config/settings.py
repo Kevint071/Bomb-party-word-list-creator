@@ -1,6 +1,7 @@
 class Settings:
     _instance = None
-    _output_dir = "./Images"  # Valor predeterminado
+    _images_dir = "./Images"  # Valor predeterminado
+    _word_list_dir = "./Word_list"  # Valor predeterminado
 
     # Constructor privado patron singleton
     def __new__(cls):
@@ -9,9 +10,17 @@ class Settings:
         return cls._instance
 
     @property
-    def output_dir(self) -> str:
-        return self._output_dir
+    def images_dir(self) -> str:
+        return self._images_dir
 
-    @output_dir.setter
-    def output_dir(self, nueva_ruta: str) -> None:
-        self._output_dir = nueva_ruta
+    @images_dir.setter
+    def images_dir(self, nueva_ruta: str) -> None:
+        self._images_dir = nueva_ruta
+    
+    @property
+    def word_list_dir(self) -> str:
+        return self._word_list_dir
+
+    @word_list_dir.setter
+    def word_list_dir(self, nueva_ruta: str) -> None:
+        self._word_list_dir = nueva_ruta

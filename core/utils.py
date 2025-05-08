@@ -8,7 +8,7 @@ class Utilidades:
 
     def __init__(self):
         self.settings = Settings()
-        self.output_dir = self.settings.output_dir
+        self.images_dir = self.settings.images_dir
 
     @staticmethod
     def generar_nombre_captura() -> str:
@@ -32,18 +32,18 @@ class Utilidades:
 
         print("📂 Selecciona la carpeta donde guardar las capturas...")
 
-        carpeta = filedialog.askdirectory(initialdir=self.output_dir, title="Seleccionar carpeta para capturas")
+        carpeta = filedialog.askdirectory(initialdir=self.images_dir, title="Seleccionar carpeta para capturas")
         root.destroy()
 
         if not carpeta:
-            print(f"🛑 No se seleccionó ninguna carpeta. Usando ruta {self.output_dir}\n")
+            print(f"🛑 No se seleccionó ninguna carpeta. Usando ruta {self.images_dir}\n")
             return
         
         if not os.path.isdir(carpeta):
             print("❌ La ruta seleccionada no es una carpeta válida.")
             return
         
-        self.settings.output_dir = carpeta
+        self.settings.images_dir = carpeta
         print(f"✅ Carpeta seleccionada: {carpeta}\n")
     
     def contiene_texto(self, texto: str) -> bool:

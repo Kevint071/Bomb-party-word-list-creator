@@ -14,7 +14,7 @@ class CaptureHandler:
     def __init__(self, capture_queue: Queue):
         """Inicializa con la carpeta de salida y una cola para los paths."""
         self.settings = Settings()
-        self.output_dir = self.settings.output_dir
+        self.images_dir = self.settings.images_dir
         self.capture_queue = capture_queue  # Cola para enviar image_path
 
     def guardar_captura(self, left: int, top: int, width: int, height: int) -> Optional[Path]:
@@ -30,13 +30,13 @@ class CaptureHandler:
             La ruta de la imagen guardada o None si hay error.
         """
         try:
-            os.makedirs(self.output_dir, exist_ok=True)
+            os.makedirs(self.images_dir, exist_ok=True)
         except Exception as e:
             print(f"❌ Error creando la carpeta: {e}")
             return None
 
         nombre = Utilidades.generar_nombre_captura()
-        ruta_completa = Path(self.output_dir) / nombre
+        ruta_completa = Path(self.images_dir) / nombre
 
         with mss.mss() as sct:
             monitor = {"top": top, "left": left,
