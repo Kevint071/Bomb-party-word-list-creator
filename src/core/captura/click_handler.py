@@ -1,22 +1,23 @@
-# click_handler.py
-
-from typing import Optional, Tuple
 from pynput.mouse import Button
+from core.utils import TerminalUI
+from typing import Optional, Tuple
 from .area_handler import AreaHandler
+from .capture_handler import CaptureHandler
 
 
 class ClickHandler:
     """Maneja la lógica de selección y captura de pantalla a través de clics."""
 
-    def __init__(self, capture_handler):
+    def __init__(self):
         """Inicializa con herramientas para seleccionar y capturar un área.
 
         Args:
             area_handler: Instancia para validar y calcular áreas.
             capture_handler: Instancia para capturar el área seleccionada.
         """
+        self.terminal_ui = TerminalUI()
         self.area_handler = AreaHandler()
-        self.capture_handler = capture_handler
+        self.capture_handler = CaptureHandler()
         self.inicio_click: Optional[Tuple[int, int]] = None
         self.fin_click: Optional[Tuple[int, int]] = None
 
@@ -37,6 +38,8 @@ class ClickHandler:
             return
 
         if pressed:
+            self.terminal_ui.print_horizontal_line()
+            print("\n📍 SELECCION DETECTADA")
             self._marcar_inicio_click(x, y)
         else:
             self._marcar_fin_click(x, y)
@@ -49,9 +52,9 @@ class ClickHandler:
     def _marcar_inicio_click(self, x: int, y: int):
         """Registra coordenadas al presionar un clic."""
         self.inicio_click = (x, y)
-        print(f"✅ Comienzo de selección en {self.inicio_click}")
+        print(f"  🟢 Inicio: {str(self.inicio_click):<15}")
 
     def _marcar_fin_click(self, x: int, y: int):
         """Registra coordenadas al levantar el clic."""
         self.fin_click = (x, y)
-        print(f"✅ Fin de selección en {self.fin_click}")
+        print(f"  🔴 Fin:    {str(self.fin_click):<15}")

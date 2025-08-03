@@ -1,36 +1,34 @@
 import threading
-from config.settings import Settings
+from config import Settings, SignalManager
 from pynput.mouse import Listener
 from .keyboard_monitor import KeyboardMonitor
 from .capture_handler import CaptureHandler
 from .click_handler import ClickHandler
-from .stop_signal import StopSignal
-from queue import Queue
 
 
 class CapturadorDePantalla:
     """Clase principal que orquesta la captura de pantalla."""
 
-    def __init__(self, capture_queue: Queue, stop_signal: StopSignal):
+    def __init__(self):
         self.settings = Settings()
-        self.stop_signal = stop_signal
+        self.captures_signal = SignalManager("captures")
         self.keyboard_monitor = KeyboardMonitor()
-        self.capture_handler = CaptureHandler(capture_queue=capture_queue)
-        self.click_handler = ClickHandler(capture_handler=self.capture_handler)
+        self.capture_handler = CaptureHandler()
+        self.click_handler = ClickHandler()
         self.listener = Listener(on_click=self.click_handler.on_click)
-        self.running = False
+        self.running: bool = False
 
     def iniciar_captura(self):
-        """Inicia la captura detectando clics y cancelación con Ctrl+C."""
+        """Inicia la captura detectando clics y cancelación con Esc."""
         self.running = True
 
-        print("🔎 Haz clic izquierdo y arrastra para seleccionar un área...")
-        print("🎈 Presiona Ctrl+C para detener el programa.\n")
+        print("ℹ️ Haz clic izquierdo y arrastra para seleccionar un área...")
+        print("🔴 Presiona Esc para detener el programa.\n")
 
         try:
             self.iniciar_listener_mouse()
             self.iniciar_monitor_teclado()
-            self.mantener_captura_activa()
+            self.mantener_hilo_activo()
         except Exception as e:
             print(f"⚠️ Error inesperado: {e}")
         finally:
@@ -44,11 +42,11 @@ class CapturadorDePantalla:
 
     def iniciar_monitor_teclado(self):
         """Inicia el monitor del teclado en un hilo separado."""
-        self.keyboard_monitor.monitorear_cancelacion(self.stop_signal)
+        self.keyboard_monitor.monitorear_cancelacion()
 
-    def mantener_captura_activa(self):
-        """Mantiene el programa activo hasta que se solicite detener."""
-        while self.running and not self.stop_signal.is_stopped() and self.listener.running:
+    def mantener_hilo_activo(self):
+        """Mantiene el hilo vivo mientras la captura esté activa."""
+        while self.running and self.captures_signal.is_alive and self.listener.running:
             threading.Event().wait(0.1)
 
     def detener_listener_mouse(self):
