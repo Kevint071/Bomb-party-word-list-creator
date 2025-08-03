@@ -1,0 +1,92 @@
+{
+    "img_1": {
+        "word_list": [
+            "AZOBISISOBUTIRONITRILOS"
+        ],
+        "image": "Preprocessed_Images\\captura_202505210855280.png"
+    },
+    "img_2": {
+        "word_list": [
+            "CIERRAS"
+        ],
+        "image": "Preprocessed_Images\\captura_202505210855413.png"
+    },
+    "img_3": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210900049.png"
+    },
+    "img_4": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210900053.png"
+    },
+    "img_5": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210900057.png"
+    },
+    "img_6": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210900061.png"
+    },
+    "img_7": {
+        "word_list": [
+            "JSON"
+        ],
+        "image": "Preprocessed_Images\\captura_202505210914450.png"
+    },
+    "img_8": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210914455.png"
+    },
+    "img_9": {
+        "word_list": [
+            "JSON"
+        ],
+        "image": "Preprocessed_Images\\captura_202505210916504.png"
+    },
+    "img_10": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210916508.png"
+    },
+    "img_11": {
+        "word_list": [
+            "JSON"
+        ],
+        "image": "Preprocessed_Images\\captura_202505210916512.png"
+    },
+    "img_12": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210916516.png"
+    },
+    "img_13": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210917266.png"
+    },
+    "img_14": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921217.png"
+    },
+    "img_15": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921221.png"
+    },
+    "img_16": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921224.png"
+    },
+    "img_17": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921228.png"
+    },
+    "img_18": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921231.png"
+    },
+    "img_19": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921252.png"
+    },
+    "img_20": {
+        "word_list": [],
+        "image": "Preprocessed_Images\\captura_202505210921255.png"
+    }
+}
