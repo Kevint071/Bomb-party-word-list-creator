@@ -29,14 +29,11 @@ class PathValidator:
         if not ABS_PATH.exists():
             print(f"❌ Ruta no encontrada: {ABS_PATH}")
             self.estado_validacion = False
-        
 
         for key, value in self.settings.all_paths.items():
             if value == path:
                 # Reemplazamos la ruta relativa por su absoluta
                 setattr(self.settings, key, str(ABS_PATH))
                 break
-        
-        print(f"✅ Ruta validada: {ABS_PATH}")
 
         self.estado_validacion = True
