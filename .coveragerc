@@ -1,0 +1,16 @@
+[run]
+omit =
+    tests/*
+    config.py
+    config-3.py
+    */__init__.py
+    main.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == '__main__':
+    raise NotImplementedError
+
+precision = 2
+show_missing = True
